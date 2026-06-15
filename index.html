@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ОГЭ Информатика — Шпаргалки</title>
+<style>
+  :root {
+    --bg: #f5f6fa;
+    --surface: #ffffff;
+    --surface2: #eef0f8;
+    --border: #e2e5f0;
+    --text: #181926;
+    --text-muted: #5c6070;
+    --text-light: #a0a8bf;
+    --accent: #5b5ef4;
+    --accent-light: #eeeeff;
+    --easy: #16a34a;
+    --easy-bg: #dcfce7;
+    --medium: #d97706;
+    --medium-bg: #fef3c7;
+    --hard: #dc2626;
+    --hard-bg: #fee2e2;
+    --radius: 16px;
+    --shadow: 0 2px 14px rgba(60,60,120,0.07);
+    --shadow-lg: 0 6px 30px rgba(60,60,120,0.13);
+    --tr: 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  .header-inner { max-width: 980px; margin: 0 auto; padding: 14px 16px 0; }
+  .header-top { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; }
+  .logo {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .logo-text h1 { font-size: 1.05rem; font-weight: 700; }
+  .logo-text p { font-size: 0.75rem; color: var(--text-muted); }
+
+  .nav-scroll {
+    display: flex; gap: 5px;
+    overflow-x: auto; padding: 8px 0 12px;
+    scrollbar-width: none;
+  }
+  .nav-scroll::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex-shrink: 0;
+    padding: 4px 12px; border-radius: 20px;
+    background: var(--surface2); color: var(--text-muted);
+    font-size: 0.76rem; font-weight: 600;
+    cursor: pointer; border: 1px solid var(--border);
+    transition: all var(--tr); text-decoration: none;
+  }
+  .nav-pill:hover { background: var(--accent-light); color: var(--accent); border-color: var(--accent); }
+  .nav-pill.part-sep {
+    background: #181926; color: #fff; border-color: #181926; cursor: default;
+    font-weight: 700;
+  }
+
+  /* HERO */
+  .hero { max-width: 980px; margin: 0 auto; padding: 26px 16px 18px; text-align: center; }
+  .hero h2 { font-size: 1.55rem; font-weight: 800; }
+  .hero p { color: var(--text-muted); margin-top: 6px; font-size: 0.9rem; }
+
+  /* CONTROLS */
+  .controls {
+    max-width: 980px; margin: 0 auto 14px;
+    padding: 0 16px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  }
+  .search-wrap { flex: 1; min-width: 180px; position: relative; }
+  .search-wrap input {
+    width: 100%; padding: 9px 12px 9px 37px;
+    border: 1.5px solid var(--border); border-radius: 11px;
+    font-size: 0.88rem; background: var(--surface); color: var(--text);
+    outline: none; transition: border-color var(--tr);
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-light); }
+  .filter-group { display: flex; gap: 5px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 7px 13px; border-radius: 9px;
+    border: 1.5px solid var(--border); background: var(--surface);
+    color: var(--text-muted); font-size: 0.79rem; font-weight: 500;
+    cursor: pointer; transition: all var(--tr);
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active      { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .filter-btn.easy.active { background: var(--easy);   border-color: var(--easy); }
+  .filter-btn.medium.active{ background: var(--medium);border-color: var(--medium); }
+  .filter-btn.hard.active { background: var(--hard);   border-color: var(--hard); }
+  .action-btns { display: flex; gap: 5px; }
+  .action-btn {
+    padding: 7px 12px; border-radius: 9px;
+    border: 1.5px solid var(--border); background: var(--surface);
+    color: var(--text-muted); font-size: 0.79rem; font-weight: 500;
+    cursor: pointer; transition: all var(--tr);
+  }
+  .action-btn:hover { background: var(--surface2); color: var(--text); }
+
+  /* GRID */
+  .cards-grid {
+    max-width: 980px; margin: 0 auto;
+    padding: 0 16px 80px;
+    display: grid; grid-template-columns: 1fr; gap: 12px;
+  }
+  @media(min-width:580px){ .cards-grid { grid-template-columns: 1fr 1fr; } }
+  @media(min-width:860px){ .cards-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+  /* PART SEPARATOR */
+  .part-sep-row {
+    grid-column: 1/-1;
+    display: flex; align-items: center; gap: 12px;
+    padding: 6px 0 2px;
+  }
+  .part-sep-label {
+    white-space: nowrap;
+    background: #181926; color: #fff;
+    padding: 5px 15px; border-radius: 20px;
+    font-size: 0.79rem; font-weight: 700;
+  }
+  .part-sep-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* CARD */
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow var(--tr), transform var(--tr);
+    scroll-margin-top: 130px;
+  }
+  .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .card.hidden { display: none; }
+
+  .card-header {
+    padding: 14px 16px 13px;
+    display: flex; align-items: flex-start; gap: 11px;
+    cursor: pointer; user-select: none;
+  }
+  .card-number {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--accent); color: #fff;
+    font-size: 0.82rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .card-meta { flex: 1; min-width: 0; }
+  .card-title { font-size: 0.93rem; font-weight: 700; line-height: 1.3; }
+  .card-subtitle { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .card-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+  .diff-badge {
+    padding: 2px 9px; border-radius: 20px; font-size: 0.69rem; font-weight: 700;
+  }
+  .diff-badge.easy   { background: var(--easy-bg);   color: var(--easy); }
+  .diff-badge.medium { background: var(--medium-bg); color: var(--medium); }
+  .diff-badge.hard   { background: var(--hard-bg);   color: var(--hard); }
+  .toggle-icon {
+    font-size: 16px; color: var(--text-light);
+    transition: transform var(--tr); line-height: 1;
+    margin-top: 2px;
+  }
+  .card.open .toggle-icon { transform: rotate(180deg); }
+
+  .card-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+    animation: slideDown 0.17s ease;
+  }
+  .card.open .card-body { display: block; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-5px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section { margin-top: 14px; }
+  .section-label {
+    font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--text-light); margin-bottom: 6px;
+  }
+  .section p, .section li { font-size: 0.87rem; color: var(--text-muted); line-height: 1.65; }
+  .section ul { padding-left: 16px; }
+  .section li { margin-bottom: 4px; }
+
+  /* MY-NOTES box — твои слова из шпаргалки */
+  .notes-box {
+    background: #faf5ff;
+    border: 1.5px solid #c4b5fd;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 0.87rem; color: #4c1d95;
+    line-height: 1.6;
+  }
+  .notes-box strong { color: #6d28d9; }
+
+  .tip-box {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 9px 12px; margin-bottom: 6px;
+    font-size: 0.86rem; color: #3730a3; line-height: 1.55;
+  }
+  .warn-box {
+    background: var(--medium-bg);
+    border-left: 3px solid var(--medium);
+    border-radius: 0 8px 8px 0;
+    padding: 9px 12px;
+    font-size: 0.86rem; color: #78350f; line-height: 1.55;
+  }
+  .error-box {
+    background: var(--hard-bg);
+    border-left: 3px solid var(--hard);
+    border-radius: 0 8px 8px 0;
+    padding: 9px 12px;
+    font-size: 0.86rem; color: #7f1d1d; line-height: 1.55;
+  }
+  .example-box {
+    background: var(--surface2); border-radius: 9px; padding: 11px 13px;
+    font-family: 'SF Mono','Fira Code',monospace;
+    font-size: 0.8rem; color: var(--text);
+    line-height: 1.75; white-space: pre-wrap; word-break: break-word;
+  }
+
+  /* no results */
+  .no-results { grid-column:1/-1; text-align:center; padding:50px 20px; color:var(--text-light); display:none; }
+  .no-results.visible { display:block; }
+
+  /* back to top */
+  .back-top {
+    position: fixed; bottom: 20px; right: 18px;
+    width: 42px; height: 42px; border-radius: 12px;
+    background: var(--accent); color: #fff; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; border: none; z-index: 200;
+    box-shadow: 0 4px 16px rgba(91,94,244,0.4);
+    opacity: 0; pointer-events: none;
+    transition: opacity var(--tr), transform var(--tr);
+  }
+  .back-top.visible { opacity: 1; pointer-events: auto; }
+  .back-top:hover { transform: translateY(-2px); }
+
+  .results-count { max-width:980px; margin:0 auto 10px; padding:0 16px; font-size:0.8rem; color:var(--text-muted); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="logo">📝</div>
+      <div class="logo-text">
+        <h1>ОГЭ Информатика — Шпаргалки</h1>
+        <p>Твои конспекты + разборы всех заданий</p>
+      </div>
+    </div>
+    <nav class="nav-scroll" id="nav"></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h2>Все задания ОГЭ с твоими лайфхаками</h2>
+  <p>Карточки по твоим шпаргалкам — фиолетовые блоки 💜 это твои слова</p>
+</div>
+
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search" placeholder="Поиск по заданиям..." autocomplete="off">
+  </div>
+  <div class="filter-group">
+    <button class="filter-btn active" data-diff="all">Все</button>
+    <button class="filter-btn easy"   data-diff="easy">Лёгкие</button>
+    <button class="filter-btn medium" data-diff="medium">Средние</button>
+    <button class="filter-btn hard"   data-diff="hard">Сложные</button>
+  </div>
+  <div class="action-btns">
+    <button class="action-btn" id="expandAll">Открыть все</button>
+    <button class="action-btn" id="collapseAll">Свернуть все</button>
+  </div>
+</div>
+
+<div class="results-count" id="resultsCount"></div>
+<main class="cards-grid" id="grid">
+  <div class="no-results" id="noResults">
+    <div style="font-size:2.2rem">🔍</div>
+    <p style="margin-top:8px">Ничего не найдено.</p>
+  </div>
+</main>
+
+<button class="back-top" id="backTop">↑</button>
+
+<script>
+// fromNotes = true → есть твои слова из шпаргалки (показываем фиолетовый блок)
+const TASKS = [
+
+// ════════════════════════════════ ЧАСТЬ 1 ════════════════════════════════
+{
+  num:1, part:1, diff:"medium",
+  title:"Кодирование текста",
+  subtitle:"Unicode, биты/байты, подсчёт символов",
+  myNotes:`1 байт = 8 бит | 2 байта = 16 бит
+
+Если кодировка 8 бит — делим на 1 (то есть 1 байт = 1 символ).
+Если кодировка 16 бит — делим на 2 (то есть 1 символ = 2 байта).
+
+Не забываем про лишние два символа, которые нужно вычесть (запятая + пробел).
+Если это стихотворение — вычитаем только один символ!
+
+⚠️ Внимательно читаем условие задачи!!!!!`,
+  rules:[
+    "1 символ в 8-бит кодировке = 1 байт",
+    "1 символ в 16-бит кодировке = 2 байта",
+    "При удалении слова из списка также удаляются запятая и пробел (2 лишних символа)",
+    "В стихотворении — убирается только 1 символ (перенос строки)",
+    "Разница в байтах ÷ байт_на_символ = количество удалённых символов",
+    "Длина слова = удалённые символы − 2 (или − 1 для стихов)",
+  ],
+  tips:[
+    "Формула: байтов убыло ÷ 2 (для 16-бит) = символов убрали → минус 2 (запятая+пробел) = длина слова.",
+    "Выпиши все слова из предложения и их длины — потом просто ищешь нужную.",
+  ],
+  errors:[
+    "Забыть поделить байты на 2 в 16-битной кодировке",
+    "Не учесть запятую и пробел при удалении слова",
+    "Вычесть 2 вместо 1 для стихотворений (там убирается только 1 символ)",
+  ],
+  example:`Пример: «ОБЖ, химия, физика, алгебра...» Unicode 16 бит
+Размер уменьшился на 14 байт
+
+1. 14 байт ÷ 2 = 7 символов убрали
+2. Убрали: слово + запятая + пробел → длина слова = 7 − 2 = 5 букв
+3. Ищем 5-буквенное слово: химия (5) ✓
+
+Ответ: химия`,
+  note:"Для стихотворения: если убрали строфу, вычитай 1 символ (только перенос), не 2!",
+},
+
+{
+  num:2, part:1, diff:"easy",
+  title:"Кодирование / Шифры",
+  subtitle:"Кодовая таблица, дешифровка сообщения",
+  myNotes:null,
+  rules:[
+    "Каждый код из таблицы соответствует одной букве",
+    "Условие «ни одна буква не повторяется» — все декодированные буквы разные",
+    "Разбивай сообщение на коды по таблице — сначала ищи длинные совпадения",
+  ],
+  tips:[
+    "Выпиши коды из таблицы, расставь все возможные разбиения сообщения и проверяй уникальность букв.",
+    "Если в таблице коды разной длины — ищи от длинных к коротким, чтобы не ошибиться.",
+  ],
+  errors:[
+    "Читать таблицу в обратном направлении (перепутать буква↔код)",
+    "Неправильно разбить сообщение на коды (пропустить символ или считать лишний)",
+  ],
+  example:`Сообщение: *@@~**~*~
+Таблица: Н=~, М=*, Л=*@, И=@~*, Т=@*, О=~*
+
+Разбираем справа налево или подбором:
+*@ → Л, @~* → И, * → М, ~* → О ... НИЛОМ
+
+(Точный ответ зависит от таблицы в задаче)`,
+  note:"Ищи разбиение так, чтобы буквы не повторялись — это главная подсказка.",
+},
+
+{
+  num:3, part:1, diff:"medium",
+  title:"Логические выражения",
+  subtitle:"НЕ, И, ИЛИ — упрощение и подсчёт",
+  myNotes:`НЕ — переворачивает знак внутри скобки.
+Пример: НЕ(X >= 3) → стало X < 3
+
+Лайфхак для переворота знака:
+Выписываем рядом все три знака: > = <
+Смотрим, какие знаки внутри скобки, и вычёркиваем их.
+Остаток — это новый знак.
+
+Когда НЕ стоит перед двумя скобками:
+НЕ((x > 3) или (X <= 2)) → (X <= 3) И (X > 2)
+(знак ИЛИ тоже переворачивается в И!)
+
+ИЛИ — можно выбрать одну из скобок.
+И — необходимо выполнить обе скобки.
+
+Когда стоит ЛОЖНОЕ высказывание: выполняем все условия,
+и для ВСЕГО высказывания применяем НЕ.`,
+  rules:[
+    "НЕ(X ≥ 3) → X < 3 (знак переворачивается на противоположный)",
+    "НЕ(A ИЛИ B) → НЕ(A) И НЕ(B) — знак И/ИЛИ тоже меняется!",
+    "НЕ(A И B) → НЕ(A) ИЛИ НЕ(B)",
+    "И — обе части должны быть истинны одновременно",
+    "ИЛИ — достаточно одной истинной части",
+    "Натуральные числа: 1, 2, 3, ... (не 0!)",
+  ],
+  tips:[
+    "Лайфхак: выпиши > = < рядом. Вычеркни знаки из скобки. Оставшийся — ответ.",
+    "Упрощай шаг за шагом: сначала НЕ, потом считай диапазон, потом перечисляй числа.",
+  ],
+  errors:[
+    "Забыть изменить И на ИЛИ (или наоборот) при применении НЕ к составному выражению",
+    "Начать натуральные числа с 0 — натуральные начинаются с 1!",
+    "Перепутать строгое (>) и нестрогое (≥) неравенство",
+  ],
+  example:`(НЕ (x ≥ 15) И НЕ (x < 8)) И (x нечётное)
+
+НЕ(x ≥ 15) → x < 15
+НЕ(x < 8)  → x ≥ 8
+Итого: 8 ≤ x < 15, и x нечётное
+Подходят: 9, 11, 13
+
+Ответ: 3 числа`,
+  note:"Высказывание ЛОЖНО? Сначала найди когда оно ИСТИННО, потом примени НЕ к результату.",
+},
+
+{
+  num:4, part:1, diff:"hard",
+  title:"Кратчайший путь в графе",
+  subtitle:"Таблица расстояний, перебор маршрутов",
+  myNotes:null,
+  rules:[
+    "Граф задан таблицей: число = длина дороги, пусто = дороги нет",
+    "Можно ехать через любые промежуточные города",
+    "Нужно найти путь с наименьшей суммарной длиной",
+    "Метод: нарисуй граф на бумаге и перебери реальные пути",
+  ],
+  tips:[
+    "Нарисуй граф: кружки — города, линии с числами — дороги. Так намного нагляднее!",
+    "Выпиши все пути от A до G и сравни суммы. Оптимальных путей обычно 3–5.",
+    "Начинай с коротких прямых путей, потом проверяй объезды.",
+  ],
+  errors:[
+    "Смотреть только прямой маршрут — объезд часто короче",
+    "Ошибиться при суммировании (считай письменно, не в уме)",
+    "Заехать в один город дважды в одном пути",
+  ],
+  example:`Таблица → рисуем граф → ищем пути A→G:
+
+• A→G напрямую = 17
+• A→C→E→G = 9+2+6 = 17
+• A→C→E→F→G = 9+2+4+1 = 16
+• A→B→C→E→F→G = 5+2+2+4+1 = 14 ✓ (минимум!)
+
+Ответ: 14`,
+  note:"Всегда рисуй схему! Таблица — для хранения, схема — для решения.",
+},
+
+{
+  num:5, part:1, diff:"medium",
+  title:"Исполнитель Вычислитель",
+  subtitle:"Алгоритм из двух команд, не более 5 шагов",
+  myNotes:null,
+  rules:[
+    "Команда 1: умножь на N",
+    "Команда 2: прибавь M",
+    "Максимум команд — строго по условию (обычно 5)",
+    "Нельзя вычитать или делить — только умножение и сложение",
+  ],
+  tips:[
+    "Иди от цели назад: если целевое число делится на множитель — применяй деление (обратное умножению). Если не делится — вычитай прибавку.",
+    "Запиши промежуточные числа стрелочками: 2 → ? → ? → 25",
+    "Перебирай варианты начиная с умножения — оно быстрее приближает к цели.",
+  ],
+  errors:[
+    "Превысить лимит команд",
+    "Перепутать порядок операций",
+  ],
+  example:`Из 2 получить 25, ≤ 5 команд. Команды: ×3 (1), +1 (2)
+
+Идём от конца:
+25 − 1 = 24 → 24÷3 = 8 → 8−1=7 (не делится на 3)
+Пробуем: 25−1=24 → 24÷3=8 → 8−1=7 → 7÷... нет
+
+Прямой подбор:
+2 →+1=3 →×3=9 →+1=10 →+1=11 →... нет
+2 →×3=6 →×3=18 →+1=19 →... нет
+2 →+1=3 →×3=9 →×3=27 →... перебор
+
+Проверь свои числа — алгоритм зависит от конкретных цифр!
+Записывай шаги: номер команды последовательно.`,
+  note:"Главное — метод: иди от цели обратными операциями (÷ вместо ×, − вместо +).",
+},
+
+{
+  num:6, part:1, diff:"hard",
+  title:"Анализ программы с параметром",
+  subtitle:"Подбор значения A для нужного числа YES",
+  myNotes:null,
+  rules:[
+    "YES выводится при условии: s > A ИЛИ t > 11 (зависит от конкретной задачи)",
+    "Нужно найти наименьшее (или наибольшее) A, при котором YES ровно N раз",
+    "Составь таблицу: для каждой пары (s, t) отметь, когда t > 11 — это YES независимо от A",
+    "Оставшиеся YES получаются через s > A — подбирай A",
+  ],
+  tips:[
+    "Сначала найди пары, где t > 11 (они дают YES всегда). Это фиксированные YES.",
+    "Потом из оставшихся подбери сколько ещё нужно через s > A.",
+    "Отсортируй значения s по убыванию и посмотри при каком A нужное количество s > A.",
+  ],
+  errors:[
+    "Забыть про ИЛИ — достаточно одного условия для YES",
+    "Перепутать 'наименьшее' и 'наибольшее'",
+    "Не учесть, что s > A — строгое неравенство (не ≥)",
+  ],
+  example:`Пары: (−9,11),(2,7),(5,12),(2,−2),(7,−9),(12,6),(9,−1),(7,11),(11,−5)
+Условие YES: s > A ИЛИ t > 11
+Нужно: ровно 4 YES
+
+t > 11: только (5, 12) → 1 фиксированный YES
+Нужно ещё 3 через s > A.
+
+Значения s: −9, 2, 2, 7, 12, 9, 7, 11 (без фикс.)
+Отсортируем: 12, 11, 9, 7, 7, 2, 2, −9
+3 наибольших: 12, 11, 9
+
+Нужно A < 9, т.е. A ≤ 8
+Но и 4-е значение (7) должно НЕ давать YES → A ≥ 7
+
+Наименьшее A = 8
+
+Проверка: 12>8✓, 11>8✓, 9>8✓, 7>8✗ → 3 + 1 = 4 YES ✓`,
+  note:"Составляй таблицу обязательно — без неё легко ошибиться в подсчёте YES.",
+},
+
+{
+  num:7, part:1, diff:"easy",
+  title:"Адрес файла в Интернете (URL)",
+  subtitle:"Структура URL, IP-адреса, протоколы",
+  myNotes:`Структура URL: Протокол :// сервер / файл
+
+IP-адрес: 4 числа, разделённые точками.
+Каждое число меньше 255 — обязательно!!!
+
+Пример правильного IP: 1.1.1.1`,
+  rules:[
+    "Шаблон URL: протокол://имя_сервера.домен/путь/файл",
+    "Пример: https://org.net/sotr.pdf",
+    "IP-адрес: ровно 4 числа от 0 до 255, разделённые точками",
+    "Число 256 и выше в IP-адресе — НЕВОЗМОЖНО (это ошибка в задаче — неверный вариант)",
+    "Протоколы: HTTP (веб), HTTPS (защищённый), FTP (файлы)",
+  ],
+  tips:[
+    "Запомни порядок: ПРОТОКОЛ + :// + СЕРВЕР + / + ФАЙЛ — больше ничего не нужно.",
+    "IP-адрес: если видишь число > 255 — это неверный вариант ответа.",
+  ],
+  errors:[
+    "Перепутать порядок фрагментов URL",
+    "Забыть :// или финальный /",
+    "Указать IP-адрес с числом больше 255",
+  ],
+  example:`Задача: файл sotr.pdf на сервере org.net, протокол https
+Фрагменты: 1=.pdf, 2=sotr, 3=://, 4=.net, 5=org, 6=https, 7=/
+
+Собираем: https :// org .net / sotr .pdf
+Порядок:   6    3   5   4  7   2    1
+
+Ответ: 6 3 5 4 7 2 1
+
+Неверный IP: 192.300.1.1 ✗ (300 > 255)
+Верный IP:   192.168.1.1 ✓`,
+  note:"Структура URL всегда одна: протокол://сервер/файл. Выучи один раз — задание станет лёгким.",
+},
+
+{
+  num:8, part:1, diff:"medium",
+  title:"Поисковые запросы",
+  subtitle:"Операторы &, |, подсчёт страниц",
+  myNotes:`Находим похожие друг на друга значения в запросах и вычитываем оставшийся непохожий запрос.
+
+Обязательно считаем либо столбиком, либо через калькулятор!!!`,
+  rules:[
+    "A & B — пересечение: страницы, где есть И слово A, И слово B",
+    "A | B — объединение: страницы, где есть А ИЛИ B (или оба)",
+    "A & (B | C) = (A & B) | (A & C)",
+    "|(A & B) ∪ (A & C)| = |A&B| + |A&C| − |A&B&C|",
+  ],
+  tips:[
+    "Составь систему уравнений из данных запросов и реши — найди неизвестное.",
+    "Рисуй круги Эйлера: обозначь каждое множество и подпиши числа на пересечениях.",
+  ],
+  errors:[
+    "Считать в уме — ошибёшься. Только столбиком или калькулятор!",
+    "Посчитать пересечение дважды (забыть вычесть |A&B&C|)",
+    "Перепутать & и |",
+  ],
+  example:`Дано:
+Диана & (Аврора | Паллада) = 800
+Диана & Аврора & Паллада = 220
+Диана & Аврора = 550
+
+Формула включений-исключений:
+Д & (А|П) = Д&А + Д&П − Д&А&П
+800 = 550 + Д&П − 220
+Д&П = 800 − 550 + 220 = 470
+
+Ответ: 470`,
+  note:"Находи похожие запросы и подставляй как уравнения — это всегда работает.",
+},
+
+{
+  num:9, part:1, diff:"hard",
+  title:"Количество путей в орграфе",
+  subtitle:"Ориентированные дороги, метод суммирования",
+  myNotes:null,
+  rules:[
+    "Движение только по стрелкам (не против!)",
+    "Для каждой вершины: число путей = сумма путей из всех предшественников",
+    "Стартовая вершина (А) = 1 путь",
+    "Обрабатывай вершины слева направо (по топологическому порядку)",
+  ],
+  tips:[
+    "Внутри каждого кружка (города) запиши число — сколько путей ведёт в него из A.",
+    "Для каждого нового города: число = сумма чисел всех городов, откуда есть стрелка СЮДА.",
+  ],
+  errors:[
+    "Пойти против направления стрелки",
+    "Пропустить промежуточный город при суммировании",
+    "Посчитать один путь дважды",
+  ],
+  example:`А = 1 (стартовая)
+Б (из А) = 1
+В (из А) = 1
+Г (из А, В) = 1 + 1 = 2
+...каждый город = сумма предшественников...
+Л = сумма всех, кто ведёт в Л
+
+Работай с конкретной схемой из задачи!`,
+  note:"Без рисунка схемы не решить. Она всегда прилагается — работай именно с ней.",
+},
+
+{
+  num:10, part:1, diff:"medium",
+  title:"Системы счисления",
+  subtitle:"Перевод чисел, подсчёт единиц",
+  myNotes:`Из десятичного в двоичное (или наоборот) используем разряды.
+
+Разряд начинается с 1, каждый следующий больше предыдущего в 2 раза:
+1, 2, 4, 8, 16, 32, 64, 128, 256...
+
+Из десятичного в восьмеричное: делим на 8 до тех пор, пока не получится 0.
+Остатки от деления записываем в скобки и снизу вверх пишем ответ.
+
+То же самое с 16-ричной системой.
+Когда переводим из восьмеричной/16-ричной в десятичную — записываем степени начиная с нулевой.`,
+  rules:[
+    "Двоичная: делим на 2, остатки (0 или 1) — снизу вверх",
+    "Восьмеричная: делим на 8, остатки (0–7) — снизу вверх",
+    "16-ричная: делим на 16, остатки 10–15 = A,B,C,D,E,F",
+    "Обратный перевод: каждый разряд × его степень (2⁰=1, 2¹=2, 2²=4...)",
+    "Разряды: 2⁰=1, 2¹=2, 2²=4, 2³=8, 2⁴=16, 2⁵=32, 2⁶=64, 2⁷=128, 2⁸=256",
+  ],
+  tips:[
+    "Степени двойки наизусть до 256: 1, 2, 4, 8, 16, 32, 64, 128, 256.",
+    "Контроль: переведи обратно в десятичную и сравни с исходным числом.",
+    "8-ричная ↔ двоичная: группируй по 3 бита справа. 16-ричная: по 4 бита.",
+  ],
+  errors:[
+    "Записать остатки сверху вниз (нужно снизу вверх!)",
+    "Забыть про нули при группировке (дополнять до 3 или 4 битов слева нулями)",
+    "Перепутать A=10, B=11... в 16-ричной",
+  ],
+  example:`157 → двоичная:
+157 ÷ 2 = 78 ост. 1
+78  ÷ 2 = 39 ост. 0
+39  ÷ 2 = 19 ост. 1
+19  ÷ 2 = 9  ост. 1
+9   ÷ 2 = 4  ост. 1
+4   ÷ 2 = 2  ост. 0
+2   ÷ 2 = 1  ост. 0
+1   ÷ 2 = 0  ост. 1
+Читаем снизу вверх: 10011101₂
+Единиц: 5
+
+Проверка: 128+16+8+4+1 = 157 ✓`,
+  note:"Степени двойки — учи наизусть. Это ускоряет и задание 10, и все остальные про системы счисления.",
+},
+
+// ════════════════════════════════ ЧАСТЬ 2 ════════════════════════════════
+{
+  num:11, part:2, diff:"easy",
+  title:"Поиск в текстовом файле",
+  subtitle:"Ctrl+F, ключевые слова",
+  myNotes:`Поиск — CTRL + F, ищем по ключевому слову.`,
+  rules:[
+    "Ctrl+F (Cmd+F на Mac) — открывает поиск в любом текстовом редакторе",
+    "Вводи ключевое слово прямо из условия задачи",
+    "Открой нужный каталог → нужный файл → Ctrl+F",
+    "Читай контекст вокруг найденного — ответ рядом",
+  ],
+  tips:[
+    "Не листай файл вручную — только Ctrl+F. Это быстрее и точнее.",
+    "Если файл не тот — открой другой из той же папки (каталог указан в задаче).",
+  ],
+  errors:[
+    "Открыть не тот файл или не тот подкаталог",
+    "Искать слово с опечаткой или неточным написанием",
+    "Не прочитать соседние строки (ответ может быть в следующем предложении)",
+  ],
+  example:`Задача: в произведении Пушкина найти реку
+у Белогорской крепости.
+
+1. Открыть каталог «Проза»
+2. Найти файл Капитанской дочки
+3. Ctrl+F → ввести «Белогорск»
+4. Прочитать найденный фрагмент → «по берегу реки...»
+5. Записать название реки
+
+Ответ: Яик (историческое название реки Урал)`,
+  note:"Главное правило: Ctrl+F — твой лучший друг в заданиях 11 и 12.",
+},
+
+{
+  num:12, part:2, diff:"easy",
+  title:"Поиск файлов по маске",
+  subtitle:"*.jpeg, *.txt — подсчёт в нескольких папках",
+  myNotes:`Поиск — CTRL + F.
+Перед расширением ставим * — это SHIFT + 8.
+Например: *.pdf`,
+  rules:[
+    "* (звёздочка) — любое количество любых символов",
+    "Маска *.pdf найдёт все PDF-файлы",
+    "Маска *.jpeg найдёт только .jpeg (не .jpg — это разные расширения!)",
+    "Ищи в каждой папке отдельно, потом складывай",
+    "* вводится через Shift+8 на клавиатуре",
+  ],
+  tips:[
+    "Ctrl+F в Проводнике → введи *.jpeg → смотри количество результатов.",
+    "Убедись, что ищешь именно в нужной папке (не на всём компьютере).",
+    "Считай отдельно .jpeg и отдельно .txt, затем складывай.",
+  ],
+  errors:[
+    "Искать .jpg вместо .jpeg (или наоборот) — это разные расширения",
+    "Забыть точку перед расширением (надо *.pdf, не *pdf)",
+    "Посчитать одну папку дважды или пропустить одну",
+  ],
+  example:`Нужно: .jpeg и .txt в папках:
+Врубель, Перов (каталог Живопись)
+Блок, Есенин (каталог Поэзия)
+
+Открой каждую папку → Ctrl+F → *.jpeg → посчитай
+Потом ещё раз → *.txt → посчитай
+Сложи все 8 результатов (4 папки × 2 расширения)
+
+Записывай в столбик:
+Врубель: .jpeg=?, .txt=?
+Перов:   .jpeg=?, .txt=?
+...
+Итого = сумма всех`,
+  note:"*.jpeg ≠ *.jpg — внимательно читай условие. Считай письменно, не в уме!",
+},
+
+{
+  num:"13.1", part:2, diff:"medium",
+  title:"Презентация (3 слайда)",
+  subtitle:"PowerPoint / Impress, шрифты, единый стиль",
+  myNotes:null,
+  rules:[
+    "Ровно 3 слайда, без анимации",
+    "Формат: 16:9, альбомная ориентация",
+    "Заголовок презентации (слайд 1): 40 пт",
+    "Подзаголовок слайда 1 и заголовки слайдов 2–3: 24 пт",
+    "Подзаголовки и основной текст слайдов 2–3: 20 пт",
+    "Единый стиль — один дизайн (тема) для всех слайдов",
+    "Каждый слайд должен иметь заголовок",
+  ],
+  tips:[
+    "Сначала выбери тему (дизайн), примени ко всем слайдам, потом набирай текст.",
+    "Проверяй размер шрифта у каждого текстового блока перед сохранением.",
+    "Добавляй иллюстрации из папки ЗАДАНИЕ 13.",
+  ],
+  errors:[
+    "Поставить анимацию (запрещено!)",
+    "Сделать не 3 слайда (2 или 4 — ошибка)",
+    "Перепутать размеры шрифтов 40/24/20",
+    "Не поставить заголовок хотя бы на одном слайде",
+  ],
+  example:`Структура «Крыжовник»:
+
+Слайд 1 — Титульный:
+  «Крыжовник» — 40 пт (заголовок)
+  Имя автора — 24 пт (подзаголовок)
+
+Слайд 2 — О растении:
+  Заголовок — 24 пт
+  [Фото] Текст описания — 20 пт
+
+Слайд 3 — Кулинария:
+  Заголовок — 24 пт
+  [Фото] [Фото] Текст — 20 пт
+
+Анимация → ВЫКЛ на всех трёх.`,
+  note:"Перед сохранением проверь каждый шрифт и выключи анимацию — это самые частые ошибки.",
+},
+
+{
+  num:"13.2", part:2, diff:"medium",
+  title:"Текстовый документ с таблицей",
+  subtitle:"Writer / Word, форматирование по образцу, .odt",
+  myNotes:null,
+  rules:[
+    "Размер шрифта основного текста: 14 пт",
+    "Выравнивание: по ширине (Ctrl+J)",
+    "Отступ первой строки первого абзаца: 1 см",
+    "Интервал между текстом и таблицей: 12–24 пт",
+    "В тексте могут быть жирный (Ctrl+B), курсив (Ctrl+I), подчёркивание (Ctrl+U)",
+    "Сохранить в формате .odt (не .docx!)",
+  ],
+  tips:[
+    "Набери весь текст, потом форматируй — так быстрее и меньше ошибок.",
+    "Отступ первой строки: Формат → Абзац → Первая строка → 1 см.",
+    "Файл → Сохранить как → Текстовый документ ODF (.odt)",
+  ],
+  errors:[
+    "Сохранить в .docx вместо .odt",
+    "Не выровнять текст по ширине",
+    "Сделать отступ у всех абзацев вместо только первого",
+    "Пропустить жирный, курсив или подчёркивание",
+  ],
+  example:`Шаги в LibreOffice Writer:
+
+1. Формат → Символы → Размер: 14 пт
+2. Ctrl+A (выбрать всё) → Ctrl+J (по ширине)
+3. Курсор в первый абзац →
+   Формат → Абзац → Отступ первой строки: 1 см
+4. Таблица с нужными колонками
+5. Интервал после текста: Абзац → Отступ после: 12 пт
+6. Файл → Сохранить как → формат ODF (.odt)`,
+  note:"Формат .odt — это LibreOffice. В Word: «Сохранить как» → «Текст OpenDocument (.odt)».",
+},
+
+{
+  num:14, part:2, diff:"hard",
+  title:"Электронные таблицы",
+  subtitle:"СРЗНАЧЕСЛИ, СЧЁТЕСЛИ, круговая диаграмма",
+  myNotes:null,
+  rules:[
+    "СРЗНАЧЕСЛИ(диапазон_условия; условие; диапазон_значений)",
+    "СРЗНАЧЕСЛИМН — для нескольких условий (осенние месяцы: 9, 10, 11)",
+    "СЧЁТЕСЛИ(диапазон; условие) — количество совпадений",
+    "Диаграмма: Вставка → Диаграмма → Круговая",
+    "В диаграмме обязательно: легенда + числовые подписи данных",
+  ],
+  tips:[
+    "Для среднего осенью: =СРЗНАЧЕСЛИМН(темп; месяц; \">=9\"; месяц; \"<=11\")",
+    "Для западного ветра: =СРЗНАЧЕСЛИ(ветер; \"З\"; давление)",
+    "Для диаграммы сначала посчитай СЧЁТЕСЛИ для каждого давления в отдельные ячейки, потом строй диаграмму по ним.",
+  ],
+  errors:[
+    "Перепутать порядок аргументов в СРЗНАЧЕСЛИ",
+    "Не добавить легенду в диаграмму",
+    "Не добавить числовые подписи в диаграмму",
+    "Разместить диаграмму не там (левый верхний угол — у ячейки G6)",
+  ],
+  example:`Среднее за осень (месяц в столбце A как число):
+=СРЗНАЧЕСЛИМН(B2:B366; A2:A366; ">=9"; A2:A366; "<=11")
+
+Среднее давление при западном ветре (ветер в D):
+=СРЗНАЧЕСЛИ(D2:D366; "З"; C2:C366)
+
+Диаграмма (давление 755, 756, 757):
+В H1: =СЧЁТЕСЛИ(C2:C366; 755)
+В H2: =СЧЁТЕСЛИ(C2:C366; 756)
+В H3: =СЧЁТЕСЛИ(C2:C366; 757)
+Выдели H1:H3 → Вставка → Диаграмма → Круговая
+Добавь легенду и подписи данных.`,
+  note:"Размести диаграмму так, чтобы левый верхний угол был у ячейки G6 — это требование задачи.",
+},
+
+{
+  num:15, part:2, diff:"hard",
+  title:"Алгоритм для Робота",
+  subtitle:"Закраска клеток над ступенями, цикл ПОКА",
+  myNotes:null,
+  rules:[
+    "Робот может: идти вверх/вниз/влево/вправо, закрасить клетку, проверить наличие стены",
+    "Каждая ступень: высота 2 клетки, ширина 3 клетки",
+    "Алгоритм должен работать для любого числа ступеней (используй цикл!)",
+    "Закрашивать нужно клетки строго над ступенями, не лишние",
+    "Робот не должен врезаться в стену",
+  ],
+  tips:[
+    "Нарисуй лестницу на бумаге и прошагай алгоритм вручную.",
+    "Используй ПОКА (нет стены слева/справа) для обхода неизвестного числа ступеней.",
+    "Двигайся вдоль ступени, закрашивай клетку над ней, переходи к следующей.",
+  ],
+  errors:[
+    "Жёстко задать число ступеней вместо цикла",
+    "Закрасить лишние клетки или пропустить нужные",
+    "Двигаться без проверки стены → Робот разрушится",
+  ],
+  example:`Идея алгоритма:
+
+// Двигаемся влево до лестницы
+ПОКА снизу нет стены:
+  влево
+
+// Поднимаемся и закрашиваем
+ПОКА снизу есть стена:
+  закрасить
+  влево; влево; влево   // ширина ступени = 3
+  вверх; вверх          // высота ступени = 2
+
+// Конкретный алгоритм зависит от варианта`,
+  note:"Это сложнейшее задание. Тренируйся на конкретных вариантах прошлых лет.",
+},
+
+{
+  num:16, part:2, diff:"hard",
+  title:"Программирование (Python)",
+  subtitle:"Восьмеричная система, проверка цифр",
+  myNotes:null,
+  rules:[
+    "oct(n) — перевод числа в восьмеричную строку с префиксом '0o'",
+    "oct(n)[2:] — убираем '0o', получаем только цифры",
+    "Четырёхзначная запись в 8-ичной: len(oct(n)[2:]) == 4",
+    "Оканчивается на 5: oct(n)[-1] == '5'  (последний символ строки)",
+    "Считываем N, потом N чисел по одному",
+  ],
+  tips:[
+    "oct(557) → '0o1055' → '1055' — четыре знака, последний '5' ✓",
+    "oct(485) → '0o745' → '745' — три знака ✗",
+    "Всегда убирай '0o': oct(n)[2:]",
+  ],
+  errors:[
+    "Не убрать префикс '0o' → len будет на 2 больше",
+    "Забыть, что oct(n)[-1] — это последний символ строки",
+    "Читать числа не построчно",
+  ],
+  example:`n = int(input())
+count = 0
+for _ in range(n):
+    x = int(input())
+    s = oct(x)[2:]          # убираем '0o'
+    if len(s) == 4 and s[-1] == '5':
+        count += 1
+print(count)
+
+Проверка:
+485  → '745'   → 3 знака ✗
+557  → '1055'  → 4 знака, '5' ✓
+893  → '1575'  → 4 знака, '5' ✓
+3029 → '5725'  → 4 знака, '5' ✓
+4125 → '10035' → 5 знаков ✗
+
+Ответ: 3 ✓`,
+  note:"oct() возвращает строку с '0o'. Не забудь [2:] чтобы убрать префикс!",
+},
+
+]; // end TASKS
+
+// ──────────────── RENDER ────────────────
+
+const grid = document.getElementById('grid');
+const nav  = document.getElementById('nav');
+const noResults    = document.getElementById('noResults');
+const resultsCount = document.getElementById('resultsCount');
+const DIFF_LBL = { easy:'Лёгкое', medium:'Среднее', hard:'Сложное' };
+
+function buildNav() {
+  [1,2].forEach(part => {
+    const sep = document.createElement('span');
+    sep.className = 'nav-pill part-sep';
+    sep.textContent = 'Часть ' + part;
+    nav.appendChild(sep);
+    TASKS.filter(t => t.part === part).forEach(t => {
+      const a = document.createElement('a');
+      a.className = 'nav-pill';
+      a.textContent = '№' + t.num;
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.getElementById('task' + t.num)?.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+      nav.appendChild(a);
+    });
+  });
+}
+
+function buildCards() {
+  let lastPart = null;
+  TASKS.forEach(t => {
+    if (t.part !== lastPart) {
+      const sep = document.createElement('div');
+      sep.className = 'part-sep-row';
+      sep.dataset.part = t.part;
+      sep.innerHTML = `<span class="part-sep-label">Часть ${t.part} — ${t.part===1?'Задания 1–10, без компьютера':'Задания 11–16, с компьютером'}</span><div class="part-sep-line"></div>`;
+      grid.insertBefore(sep, noResults);
+      lastPart = t.part;
+    }
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.diff = t.diff;
+    card.dataset.part = t.part;
+    card.dataset.search = (t.title+' '+t.subtitle+' '+(t.myNotes||'')+' '+t.num).toLowerCase();
+    card.id = 'task' + t.num;
+
+    const myNotesHTML = t.myNotes
+      ? `<div class="section">
+          <div class="section-label">💜 Твоя шпаргалка</div>
+          <div class="notes-box">${t.myNotes.replace(/\n/g,'<br>')}</div>
+         </div>`
+      : '';
+
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="card-number">${t.num}</div>
+        <div class="card-meta">
+          <div class="card-title">${t.title}</div>
+          <div class="card-subtitle">${t.subtitle}</div>
+        </div>
+        <div class="card-right">
+          <span class="diff-badge ${t.diff}">${DIFF_LBL[t.diff]}</span>
+          <span class="toggle-icon">▾</span>
+        </div>
+      </div>
+      <div class="card-body">
+        ${myNotesHTML}
+        <div class="section">
+          <div class="section-label">📖 Правила</div>
+          <ul>${t.rules.map(r=>`<li>${r}</li>`).join('')}</ul>
+        </div>
+        <div class="section">
+          <div class="section-label">💡 Лайфхаки</div>
+          ${t.tips.map(tip=>`<div class="tip-box">${tip}</div>`).join('')}
+        </div>
+        <div class="section">
+          <div class="section-label">⚠️ Типичные ошибки</div>
+          <div class="error-box"><ul style="padding-left:14px">${t.errors.map(e=>`<li style="margin-bottom:3px">${e}</li>`).join('')}</ul></div>
+        </div>
+        <div class="section">
+          <div class="section-label">📝 Пример</div>
+          <div class="example-box">${t.example}</div>
+        </div>
+        <div class="section">
+          <div class="section-label">🗒 Заметка</div>
+          <div class="warn-box">${t.note}</div>
+        </div>
+      </div>`;
+
+    card.querySelector('.card-header').addEventListener('click', () => card.classList.toggle('open'));
+    grid.insertBefore(card, noResults);
+  });
+}
+
+buildNav();
+buildCards();
+
+// ──────────────── FILTERS ────────────────
+let curDiff = 'all', curSearch = '';
+
+function applyFilters() {
+  const cards = grid.querySelectorAll('.card');
+  const seps  = grid.querySelectorAll('.part-sep-row');
+  let visible = 0;
+
+  cards.forEach(c => {
+    const ok = (curDiff === 'all' || c.dataset.diff === curDiff)
+             && (!curSearch || c.dataset.search.includes(curSearch));
+    c.classList.toggle('hidden', !ok);
+    if (ok) visible++;
+  });
+
+  seps.forEach(sep => {
+    const anyVis = [...cards].some(c => c.dataset.part===sep.dataset.part && !c.classList.contains('hidden'));
+    sep.style.display = anyVis ? '' : 'none';
+  });
+
+  noResults.classList.toggle('visible', visible === 0);
+  resultsCount.textContent = visible > 0 ? `Показано: ${visible} из ${TASKS.length} заданий` : '';
+}
+
+document.getElementById('search').addEventListener('input', e => {
+  curSearch = e.target.value.trim().toLowerCase(); applyFilters();
+});
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); curDiff = btn.dataset.diff; applyFilters();
+  });
+});
+document.getElementById('expandAll').addEventListener('click', () =>
+  grid.querySelectorAll('.card:not(.hidden)').forEach(c => c.classList.add('open')));
+document.getElementById('collapseAll').addEventListener('click', () =>
+  grid.querySelectorAll('.card').forEach(c => c.classList.remove('open')));
+
+// back to top
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY>300), {passive:true});
+backTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
